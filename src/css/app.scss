@@ -1,0 +1,100 @@
+// app global css
+// app global css
+// app global css in SCSS form
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+  --park-green: #2E7D32;
+  --park-blue: #1565C0;
+  --park-orange: #E65100;
+  --park-purple: #6A1B9A;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f5f5f5;
+}
+
+::placeholder {
+  color: #b0b0b0; /* light gray or your preferred color */
+  opacity: 1; /* important for Firefox */
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 0.5px;
+}
+
+.stat-card {
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+  }
+}
+
+.ticket-card {
+  border-radius: 12px !important;
+  border-left: 4px solid var(--ticket-color, #1976D2);
+  transition: all 0.2s ease;
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+  }
+}
+
+.receipt-print {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 16px;
+  background: white;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-content, #receipt-content * {
+    visibility: visible;
+  }
+  #receipt-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    font-size: 12px;
+    padding: 4mm;
+  }
+}
+
+.gradient-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: white;
+}
+
+.menu-item-active {
+  background: rgba(255,255,255,0.15) !important;
+  border-radius: 8px;
+}
+
+.q-drawer {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%) !important;
+}
+
+.category-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
